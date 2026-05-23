@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Portfolio</title>
+  <style>
+    /* =====================
+       CSS VARIABLES (THEME)
+    ====================== */
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --primary: #4f46e5;
+      --card: #f4f4f5;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f0f0f;
+      --text: #f5f5f5;
+      --card: #1f1f1f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.3s ease;
+    }
+
+    /* =====================
+       GRID LAYOUT (PAGE)
+    ====================== */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "header"
+        "hero"
+        "about"
+        "projects"
+        "contact"
+        "footer";
+    }
+
+    header {
+      grid-area: header;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--card);
+    }
+
+    .hero { grid-area: hero; padding: 3rem 2rem; text-align: center; }
+    .about { grid-area: about; padding: 2rem; }
+    .projects { grid-area: projects; padding: 2rem; }
+    .contact { grid-area: contact; padding: 2rem; }
+    footer { grid-area: footer; padding: 1rem; text-align: center; background: var(--card); }
+
+    /* =====================
+       FLEXBOX COMPONENTS
+    ====================== */
+    .nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* =====================
+       PROJECT GRID
+    ====================== */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 12px;
+    }
+
+    /* =====================
+       BUTTON
+    ====================== */
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* =====================
+       RESPONSIVE DESIGN
+    ====================== */
+    @media (min-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "header header"
+          "hero hero"
+          "about projects"
+          "contact contact"
+          "footer footer";
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .project-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h2>Portfolio</h2>
+      <nav class="nav">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Projects</a>
+        <a href="#">Contact</a>
+        <button class="btn" onclick="toggleTheme()">Theme</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Hi, I'm Developer</h1>
+        <p>Responsive & modern CSS architecture</p>
+        <button class="btn">Hire Me</button>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>Semantic structure with modern CSS Grid + Flexbox layout system.</p>
+    </section>
+
+    <section class="projects">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <div class="card">Project 1</div>
+        <div class="card">Project 2</div>
+        <div class="card">Project 3</div>
+        <div class="card">Project 4</div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>Contact</h2>
+      <p>Email: example@mail.com</p>
+    </section>
+
+    <footer>
+      <p>© 2026 Portfolio</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      if (root.getAttribute('data-theme') === 'dark') {
+        root.removeAttribute('data-theme');
+      } else {
+        root.setAttribute('data-theme', 'dark');
+      }
+    }
+  </script>
+</body>
+</html>
